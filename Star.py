@@ -23,7 +23,7 @@ def Create_sat():
         sat = Actor("satellite")
         sat.pos=(randint(50,WIDTH-50),randint(50,HEIGHT-50))
         Satellite.append(sat)
-        start_time = time()
+    start_time = time()
 
 def draw():
     global total_time
@@ -35,10 +35,41 @@ def draw():
             (sat.pos[0]+15,sat.pos[1]+9)
         )
         sat.draw()
+        number += 1
+    #lines
+    for line in lines:
+        screen.draw.line(line[0],line[1],color = "white")
+    #time
+    if next_satellite < number_of_satellites:
+        total_time = time () - start_time
+        screen.draw.text(
+            str(round(total_time,1)),
+            (10,10),
+            fontsize = 30
+        )
+    else:
+        screen.draw.text(
+            str(round(total_time,1)),
+            (10,10),
+            fontsize = 30
+        )
 
 
 def update():
     pass
+#click
+def on_mouse_down(pos):
+    global next_satellite,lines
+    if next_satellite < number_of_satellites:
+        if Satellite[next_satellite].collidepoint(pos):
+            if next_satellite:
+                lines.append((Satellite[next_satellite-1].pos , Satellite[next_satellite].pos))
+            next_satellite+=1
+        else:
+            lines = []
+            next_satellite = 0
+
+
 
 
 Create_sat()
