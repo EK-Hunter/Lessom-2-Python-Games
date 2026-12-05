@@ -31,5 +31,27 @@ def draw():
     ball.draw()
 
 def update(dt): # dt = very small difference
-    uy = ball.vy
+    uy = ball.vy  #current vertical velocity of ball
     ball.vy += GRAVITY*dt
+    ball.y +=(uy + ball.vy) * 0.5 * dt
+    if ball.y > HEIGHT - ball.radius:
+        ball.y = HEIGHT - ball.radius
+        ball.vy = -ball.vy * 0.9
+    ball.x += ball.vx * dt
+    if ball.x > WIDTH - 50 or ball.x < 50:
+        ball.vx = -ball.vx
+def on_key_down(key):
+    if key == keys.SPACE:
+        ball.vy = -900
+
+
+
+
+
+
+
+
+
+
+
+pgzrun.go()
