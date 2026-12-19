@@ -37,11 +37,11 @@ class my_circle():
 pos = (250,250)
 r = 40
 wid = 5
-red_circle = (RED,pos,r,wid)
+red_circle = my_circle(RED,pos,r+20,wid)
 
-green_circle =(GREEN,pos,r,wid)
+green_circle = my_circle(GREEN,pos,r+40,wid)
 
-blue_circle = (BLUE,pos,r,wid)
+blue_circle = my_circle(BLUE,pos,r+60,wid)
 
 running = True
 
