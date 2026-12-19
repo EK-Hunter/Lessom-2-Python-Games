@@ -37,7 +37,7 @@ class Circle:
         
     
 blue_circle = Circle(BLUE,(300,300),20,0)
-
+red_circle = Circle(RED,(200,309),30,0)
 
 
 running = True
@@ -52,12 +52,14 @@ while running:
         
         if event.type == pygame.MOUSEBUTTONDOWN:
             blue_circle.draw()
+            red_circle.draw()
 
 
             pygame.display.update()
 
         elif event.type == pygame.MOUSEBUTTONUP:
             blue_circle.grow(5)
+            red_circle.grow(6)
             pygame.display.update()
             
 
