@@ -51,15 +51,22 @@ while running:
             pygame.quit()
 
 
-    if event.type == pygame.MOUSEBUTTONDOWN:
-        red_circle.draw()
-        green_circle.draw()
-        blue_circle.draw()
-        pygame.display.update()
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            red_circle.draw()
+            green_circle.draw()
+            blue_circle.draw()
+            pygame.display.update()
 
-    elif event == pygame.MOUSEBUTTONUP:
-        red_circle.grow(5)
-        green_circle.grow(4)
-        blue_circle.grow(3)
-        pygame.display.update()
- 
+        elif event.type == pygame.MOUSEBUTTONUP:
+            red_circle.grow(5)
+            green_circle.grow(4)
+            blue_circle.grow(3)
+            pygame.display.update()
+
+        elif event.type == pygame.MOUSEMOTION:
+            pos = pygame.mouse.get_pos()
+            # to trace current mouse positions
+            g_circle = my_circle(GREEN,pos,7,0)
+            g_circle.draw()
+            pygame.display.update()
+    
