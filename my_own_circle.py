@@ -56,3 +56,10 @@ while running:
         green_circle.draw()
         blue_circle.draw()
         pygame.display.update()
+
+    elif event == pygame.MOUSEBUTTONUP:
+        red_circle.grow(5)
+        green_circle.grow(4)
+        blue_circle.grow(3)
+        pygame.display.update()
+ 
